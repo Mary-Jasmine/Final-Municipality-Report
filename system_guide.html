@@ -1,0 +1,805 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>System Guide - City Incident Reporting</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --primary-color: #9c2a12;
+            --primary-light: #c85a5a;
+            --secondary-color: #2a5c9c;
+            --accent-color: #ff6b35;
+            --success-color: #28a745;
+            --warning-color: #ffc107;
+            --info-color: #17a2b8;
+            --light-bg: #f8f9fa;
+            --dark-text: #333333;
+            --light-text: #666666;
+            --white: #ffffff;
+            --shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+            --gradient: linear-gradient(135deg, #9c2a12 0%, #c85a5a 100%);
+            --card-gradient: linear-gradient(135deg, #ffffff 0%, #f9f9f9 100%);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #e4e8f0 100%);
+            color: var(--dark-text);
+            min-height: 100vh;
+            line-height: 1.6;
+        }
+
+        .topbar {
+            background: var(--gradient);
+            color: var(--white);
+            padding: 20px 30px;
+            font-size: 24px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            box-shadow: 0 4px 20px rgba(156, 42, 18, 0.2);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .topbar img {
+            height: 45px;
+            width: 45px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-right: 15px;
+            border: 3px solid rgba(255, 255, 255, 0.3);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        .back-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: var(--gradient);
+            color: var(--white);
+            padding: 12px 25px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 15px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(156, 42, 18, 0.2);
+            margin: 30px;
+            border: none;
+            cursor: pointer;
+        }
+
+        .back-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(156, 42, 18, 0.3);
+        }
+
+        .hero-section {
+            text-align: center;
+            margin-bottom: 60px;
+            position: relative;
+        }
+
+        .hero-title {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 42px;
+            color: var(--primary-color);
+            margin-bottom: 15px;
+            font-weight: 700;
+            position: relative;
+            display: inline-block;
+            padding-bottom: 20px;
+        }
+
+        .hero-title:after {
+            content: '';
+            position: absolute;
+            width: 100px;
+            height: 4px;
+            background: var(--primary-light);
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 2px;
+        }
+
+        .hero-subtitle {
+            font-size: 18px;
+            color: var(--light-text);
+            max-width: 800px;
+            margin: 0 auto 30px;
+            font-weight: 300;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            margin: 50px 0;
+        }
+
+        .stat-card {
+            background: var(--card-gradient);
+            padding: 30px;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: var(--shadow);
+            border: 1px solid rgba(156, 42, 18, 0.1);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 35px rgba(156, 42, 18, 0.15);
+        }
+
+        .stat-card:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: var(--gradient);
+        }
+
+        .stat-icon {
+            font-size: 40px;
+            color: var(--primary-color);
+            margin-bottom: 20px;
+            background: rgba(156, 42, 18, 0.1);
+            width: 80px;
+            height: 80px;
+            line-height: 80px;
+            border-radius: 50%;
+            display: inline-block;
+        }
+
+        .stat-title {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 20px;
+            color: var(--primary-color);
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        .stat-description {
+            color: var(--light-text);
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .guide-container {
+            position: relative;
+            max-width: 1000px;
+            margin: 60px auto;
+        }
+
+        .guide-card {
+            background: var(--white);
+            border-radius: 20px;
+            padding: 40px;
+            margin-bottom: 40px;
+            box-shadow: var(--shadow);
+            border: 1px solid rgba(156, 42, 18, 0.1);
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .guide-card:hover {
+            transform: translateX(5px);
+            box-shadow: 0 15px 35px rgba(156, 42, 18, 0.15);
+        }
+
+        .guide-number {
+            position: absolute;
+            top: -20px;
+            left: -20px;
+            width: 80px;
+            height: 80px;
+            background: var(--gradient);
+            color: var(--white);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 24px;
+            box-shadow: 0 6px 20px rgba(156, 42, 18, 0.3);
+            z-index: 2;
+        }
+
+        .guide-header {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            margin-bottom: 25px;
+        }
+
+        .guide-icon {
+            font-size: 40px;
+            color: var(--primary-color);
+            background: rgba(156, 42, 18, 0.1);
+            width: 70px;
+            height: 70px;
+            line-height: 70px;
+            border-radius: 50%;
+            text-align: center;
+            flex-shrink: 0;
+        }
+
+        .guide-title {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 28px;
+            color: var(--primary-color);
+            font-weight: 600;
+        }
+
+        .guide-content {
+            color: var(--dark-text);
+            font-size: 16px;
+            line-height: 1.8;
+        }
+
+        .guide-content p {
+            margin-bottom: 20px;
+        }
+
+        .guide-content ul {
+            list-style: none;
+            padding-left: 20px;
+            margin: 20px 0;
+        }
+
+        .guide-content li {
+            margin-bottom: 15px;
+            padding-left: 30px;
+            position: relative;
+            line-height: 1.8;
+        }
+
+        .guide-content li:before {
+            content: '•';
+            position: absolute;
+            left: 0;
+            color: var(--primary-color);
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        .feature-box {
+            background: linear-gradient(135deg, #f9f2f0, #f5e8e5);
+            border-radius: 15px;
+            padding: 25px;
+            margin: 25px 0;
+            border-left: 5px solid var(--primary-color);
+        }
+
+        .feature-box h4 {
+            color: var(--primary-color);
+            margin-bottom: 15px;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 18px;
+        }
+
+        .visual-guide {
+            background: var(--white);
+            border-radius: 15px;
+            padding: 25px;
+            margin: 25px 0;
+            border: 2px solid rgba(156, 42, 18, 0.1);
+        }
+
+        .map-legend {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            flex-wrap: wrap;
+            margin: 20px 0;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 25px;
+            background: var(--white);
+            border-radius: 50px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease;
+        }
+
+        .legend-item:hover {
+            transform: translateY(-3px);
+        }
+
+        .legend-dot {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+        }
+
+        .red-dot { background: #ff4444; box-shadow: 0 0 10px rgba(255, 68, 68, 0.3); }
+        .yellow-dot { background: #ffbb33; box-shadow: 0 0 10px rgba(255, 187, 51, 0.3); }
+        .green-dot { background: #00C851; box-shadow: 0 0 10px rgba(0, 200, 81, 0.3); }
+
+        .legend-label {
+            font-weight: 500;
+            color: var(--dark-text);
+        }
+
+        .steps-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin: 25px 0;
+        }
+
+        .step-item {
+            background: var(--white);
+            padding: 20px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            border-top: 4px solid var(--primary-light);
+            transition: all 0.3s ease;
+        }
+
+        .step-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(156, 42, 18, 0.1);
+        }
+
+        .step-number {
+            font-size: 32px;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin-bottom: 10px;
+        }
+
+        .step-text {
+            font-size: 14px;
+            color: var(--light-text);
+        }
+
+        .security-warning {
+            background: linear-gradient(135deg, #fff3cd, #ffeaa7);
+            border: 2px solid var(--warning-color);
+            border-radius: 20px;
+            padding: 30px;
+            margin: 40px 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .security-warning:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: var(--warning-color);
+        }
+
+        .security-icon {
+            font-size: 48px;
+            color: var(--warning-color);
+            margin-bottom: 20px;
+        }
+
+        .security-text {
+            font-size: 18px;
+            color: #856404;
+            font-weight: 500;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 40px;
+            margin-top: 60px;
+            color: var(--light-text);
+            font-size: 14px;
+            border-top: 1px solid rgba(156, 42, 18, 0.1);
+        }
+
+        .footer-logo {
+            font-size: 20px;
+            color: var(--primary-color);
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 0 15px;
+                margin: 30px auto;
+            }
+            
+            .hero-title {
+                font-size: 32px;
+            }
+            
+            .guide-card {
+                padding: 30px 20px;
+            }
+            
+            .guide-header {
+                flex-direction: column;
+                text-align: center;
+                gap: 15px;
+            }
+            
+            .guide-number {
+                width: 60px;
+                height: 60px;
+                font-size: 18px;
+                top: -15px;
+                left: -15px;
+            }
+            
+            .guide-title {
+                font-size: 24px;
+            }
+            
+            .map-legend {
+                gap: 15px;
+            }
+            
+            .legend-item {
+                padding: 10px 20px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .topbar {
+                padding: 15px 20px;
+                font-size: 18px;
+            }
+            
+            .hero-title {
+                font-size: 28px;
+            }
+            
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .guide-content li {
+                padding-left: 25px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="topbar">
+        <img src="logo.png" alt="Logo">
+        City Incident Reporting System
+    </div>
+
+    <a href="dashboard.php" class="back-btn">
+        <i class="fas fa-arrow-left"></i> Back to Dashboard
+    </a>
+
+    <div class="container">
+        <div class="hero-section">
+            <h1 class="hero-title">System Guide</h1>
+            <p class="hero-subtitle">
+                Your comprehensive guide to using the Municipality Incident Reporting System effectively. 
+                Follow these steps to maximize system utilization for your barangay.
+            </p>
+        </div>
+
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-icon"><i class="fas fa-shield-alt"></i></div>
+                <h3 class="stat-title">Secure Access</h3>
+                <p class="stat-description">Each barangay has unique credentials for secure system access</p>
+            </div>
+            
+            <div class="stat-card">
+                <div class="stat-icon"><i class="fas fa-chart-line"></i></div>
+                <h3 class="stat-title">Real-time Analytics</h3>
+                <p class="stat-description">Monitor incidents and trends with live data visualization</p>
+            </div>
+            
+            <div class="stat-card">
+                <div class="stat-icon"><i class="fas fa-map-marked-alt"></i></div>
+                <h3 class="stat-title">Visual Mapping</h3>
+                <p class="stat-description">Identify high-risk areas with interactive heatmaps</p>
+            </div>
+            
+            <div class="stat-card">
+                <div class="stat-icon"><i class="fas fa-first-aid"></i></div>
+                <h3 class="stat-title">Safety First</h3>
+                <p class="stat-description">Access emergency guides and safety procedures</p>
+            </div>
+        </div>
+
+        <div class="guide-container">
+            <div class="guide-card">
+                <div class="guide-number">1</div>
+                <div class="guide-header">
+                    <div class="guide-icon"><i class="fas fa-sign-in-alt"></i></div>
+                    <h2 class="guide-title">User Login</h2>
+                </div>
+                <div class="guide-content">
+                    <p>Each barangay has a unique username and password provided by the municipality for secure access to the system.</p>
+                    
+                    <div class="steps-container">
+                        <div class="step-item">
+                            <div class="step-number">01</div>
+                            <div class="step-text">Go to the system's login page</div>
+                        </div>
+                        <div class="step-item">
+                            <div class="step-number">02</div>
+                            <div class="step-text">Enter your username and password</div>
+                        </div>
+                        <div class="step-item">
+                            <div class="step-number">03</div>
+                            <div class="step-text">Click Login to access the system</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="guide-card">
+                <div class="guide-number">2</div>
+                <div class="guide-header">
+                    <div class="guide-icon"><i class="fas fa-tachometer-alt"></i></div>
+                    <h2 class="guide-title">Dashboard Overview</h2>
+                </div>
+                <div class="guide-content">
+                    <p>The Dashboard provides a comprehensive overview of incidents in San Pablo City, helping barangays make informed decisions.</p>
+                    
+                    <div class="feature-box">
+                        <h4>Dashboard Features:</h4>
+                        <ul>
+                            <li>Total incidents per barangay</li>
+                            <li>Trends over time analysis</li>
+                            <li>Charts and graphs showing incident types</li>
+                            <li>Real-time weather information for planning and response</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="guide-card">
+                <div class="guide-number">3</div>
+                <div class="guide-header">
+                    <div class="guide-icon"><i class="fas fa-map-marked-alt"></i></div>
+                    <h2 class="guide-title">Heatmap Visualization</h2>
+                </div>
+                <div class="guide-content">
+                    <p>Accessible via the Heatmap page, this feature displays incident locations visually on a map to help identify high-risk areas.</p>
+                    
+                    <div class="visual-guide">
+                        <h4>Heatmap Color Legend:</h4>
+                        <div class="map-legend">
+                            <div class="legend-item">
+                                <div class="legend-dot red-dot"></div>
+                                <span class="legend-label">High Incidents</span>
+                            </div>
+                            <div class="legend-item">
+                                <div class="legend-dot yellow-dot"></div>
+                                <span class="legend-label">Medium Incidents</span>
+                            </div>
+                            <div class="legend-item">
+                                <div class="legend-dot green-dot"></div>
+                                <span class="legend-label">Low Incidents</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="guide-card">
+                <div class="guide-number">4</div>
+                <div class="guide-header">
+                    <div class="guide-icon"><i class="fas fa-file-upload"></i></div>
+                    <h2 class="guide-title">Submit a Report</h2>
+                </div>
+                <div class="guide-content">
+                    <p>Report incidents efficiently by following these steps to ensure proper documentation and response.</p>
+                    
+                    <div class="feature-box">
+                        <h4>Report Form Includes:</h4>
+                        <ul>
+                            <li>Incident description</li>
+                            <li>Location of the incident</li>
+                            <li>Optional: Upload photo or video evidence</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="steps-container">
+                        <div class="step-item">
+                            <div class="step-number">1</div>
+                            <div class="step-text">Go to the Report section</div>
+                        </div>
+                        <div class="step-item">
+                            <div class="step-number">2</div>
+                            <div class="step-text">Fill out all required fields</div>
+                        </div>
+                        <div class="step-item">
+                            <div class="step-number">3</div>
+                            <div class="step-text">Attach supporting media if available</div>
+                        </div>
+                        <div class="step-item">
+                            <div class="step-number">4</div>
+                            <div class="step-text">Click Submit to send to officials</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="guide-card">
+                <div class="guide-number">5</div>
+                <div class="guide-header">
+                    <div class="guide-icon"><i class="fas fa-bullhorn"></i></div>
+                    <h2 class="guide-title">Announcements</h2>
+                </div>
+                <div class="guide-content">
+                    <p>The Announcements page shows important notifications from the municipality to keep barangays informed.</p>
+                    
+                    <div class="feature-box">
+                        <h4>Notification Examples:</h4>
+                        <ul>
+                            <li>Community programs (e.g., tree planting activities)</li>
+                            <li>Safety advisories and alerts</li>
+                            <li>Other important public notices</li>
+                            <li>Emergency announcements</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="guide-card">
+                <div class="guide-number">6</div>
+                <div class="guide-header">
+                    <div class="guide-icon"><i class="fas fa-first-aid"></i></div>
+                    <h2 class="guide-title">First Aid Section</h2>
+                </div>
+                <div class="guide-content">
+                    <p>Learn how to provide first aid if an incident occurs, ensuring safe response before professional help arrives.</p>
+                    
+                    <div class="feature-box">
+                        <h4>Available Resources:</h4>
+                        <ul>
+                            <li>Online step-by-step emergency guides</li>
+                            <li>Downloadable offline materials</li>
+                            <li>Emergency contact information</li>
+                            <li>Safety procedure checklists</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="guide-card">
+                <div class="guide-number">7</div>
+                <div class="guide-header">
+                    <div class="guide-icon"><i class="fas fa-sliders-h"></i></div>
+                    <h2 class="guide-title">Settings</h2>
+                </div>
+                <div class="guide-content">
+                    <p>Customize your user experience according to your preferences and accessibility needs.</p>
+                    
+                    <div class="feature-box">
+                        <h4>Customization Options:</h4>
+                        <ul>
+                            <li><strong>Dark Mode:</strong> Switch between light and dark themes for comfortable viewing</li>
+                            <li><strong>Font Size:</strong> Adjust text size for easier reading</li>           
+                            <li><strong>Notification Settings:</strong> Manage alert preferences</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="guide-card">
+                <div class="guide-number">8</div>
+                <div class="guide-header">
+                    <div class="guide-icon"><i class="fas fa-archive"></i></div>
+                    <h2 class="guide-title">Archive</h2>
+                </div>
+                <div class="guide-content">
+                    <p>Access past reports in the Archive section for historical reference and trend analysis.</p>
+                    
+                    <div class="feature-box">
+                        <h4>Archive Features:</h4>
+                        <ul>
+                            <li>Search and retrieve historical incident reports</li>
+                            <li>Analyze patterns and trends over time</li>
+                            <li>Generate reports for planning purposes</li>
+                            <li>Reference past incidents for future preparedness</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="guide-card">
+                <div class="guide-number">9</div>
+                <div class="guide-header">
+                    <div class="guide-icon"><i class="fas fa-user-cog"></i></div>
+                    <h2 class="guide-title">Profile Management</h2>
+                </div>
+                <div class="guide-content">
+                    <p>Manage your barangay profile information and keep your account details up-to-date.</p>
+                    
+                    <div class="feature-box">
+                        <h4>Profile Management Options:</h4>
+                        <ul>
+                            <li>Update barangay contact details</li>
+                            <li>Change login credentials when needed</li>
+                            <li>Manage barangay information</li>
+                            <li>Update emergency contact persons</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="security-warning">
+                <div class="security-icon"><i class="fas fa-shield-alt"></i></div>
+                <h2 class="guide-title" style="color: #856404; margin-bottom: 15px;">Important Security Notice</h2>
+                <p class="security-text">10. Logging Out</p>
+                <div class="guide-content" style="color: #856404;">
+                    <p><strong>Always click Logout after using the system to keep your account secure.</strong></p>
+                    <p>Keep your username and password confidential. Never share your credentials with others and ensure you access the system from secure networks only.</p>
+                </div>
+            </div>
+        </div>
+
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const guideCards = document.querySelectorAll('.guide-card');
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                    }
+                });
+            }, {
+                threshold: 0.1
+            });
+            
+            guideCards.forEach(card => {
+                card.style.opacity = '0';
+                card.style.transform = 'translateY(30px)';
+                card.style.transition = 'all 0.6s ease';
+                observer.observe(card);
+            });
+            
+            // Animate stat cards
+            const statCards = document.querySelectorAll('.stat-card');
+            statCards.forEach((card, index) => {
+                card.style.animationDelay = `${index * 0.1}s`;
+            });
+        });
+    </script>
+
+</body>
+</html>

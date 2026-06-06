@@ -1,0 +1,1 @@
+[15-May-2026 18:52:09 Europe/Berlin] PHP Warning:  Undefined variable $currentDir in C:\xampp\htdocs\Municipal_report 22\api_announcements_public.php on line 117
